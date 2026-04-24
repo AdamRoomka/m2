@@ -172,14 +172,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['img'])) {
             overflow: hidden;
         }
 
+        .wrapper {
+            width: 100%;
+            max-width: 1280px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .logo img {
+            height: 80px;
+        }
+
         .container {
             display: flex;
             width: 100%;
-            max-width: 1000px;
             height: 85vh;
             background: white;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
         }
 
         .panel {
@@ -211,7 +222,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['img'])) {
             padding: 12px;
             margin: 10px 0;
             border: 1px solid #ccc;
-            border-radius: 4px;
         }
 
         .btn-download {
@@ -220,7 +230,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['img'])) {
             color: white;
             text-decoration: none;
             padding: 10px 20px;
-            border-radius: 4px;
             margin-bottom: 10px;
             font-weight: bold;
         }
@@ -230,7 +239,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['img'])) {
             font-weight: bold;
         }
 
-        img {
+        img.result {
             max-width: 100%;
             max-height: 60vh;
             border: 1px solid #ddd;
@@ -240,37 +249,44 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['img'])) {
 </head>
 
 <body>
-    <div class="container">
-        <div class="panel left-panel">
-            <h2>Laboratorium UwB</h2>
-            <?php if (!empty($error_msg)): ?>
-                <p class="error">
-                    <?= htmlspecialchars($error_msg) ?>
-                </p>
-            <?php endif; ?>
-            <form method="POST" enctype="multipart/form-data">
-                <label>Plik:</label><input type="file" name="img" required>
-                <label>Etap:</label>
-                <select name="stage">
-                    <option value="1">Etap 1: Naiwny</option>
-                    <option value="2">Etap 2: Permutacja</option>
-                    <option value="3">Etap 3: Permutacja + XOR</option>
-                </select>
-                <input type="number" name="key" value="123" placeholder="Klucz">
-                <button type="submit" name="mode" value="scramble"
-                    style="background:#d32f2f; color:white; border:none; cursor:pointer;">SCRAMBLING</button>
-                <button type="submit" name="mode" value="unscramble"
-                    style="background:#388e3c; color:white; border:none; cursor:pointer;">UNSCRAMBLING</button>
-            </form>
+    <div class="wrapper">
+        <div class="container">
+            <div class="panel left-panel">
+            <div class="logo">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUUBz0uGr8h3iKuR3tSsupl9eL1t-HPFqL3A&s"
+                style="mask-image: radial-gradient(circle, rgba(0,0,0,1) 95%, rgba(0,0,0,0) 100%); width: 40%; height: auto;">
         </div>
-        <div class="panel right-panel">
-            <?php if ($res_img): ?>
-                <a href="data:image/png;base64,<?= $res_img ?>" download="wynik.png" class="btn-download">POBIERZ</a>
-                <img src="data:image/png;base64,<?= $res_img ?>">
-            <?php else: ?>
-                <p style="color: #888;">Wybierz plik i wykonaj akcję</p>
-            <?php endif; ?>
+                <h2>Laboratorium UwB</h2>
+                <?php if (!empty($error_msg)): ?>
+                    <p class="error">
+                        <?= htmlspecialchars($error_msg) ?>
+                    </p>
+                <?php endif; ?>
+                <form method="POST" enctype="multipart/form-data">
+                    <label>Plik:</label><input type="file" name="img" required>
+                    <label>Etap:</label>
+                    <select name="stage">
+                        <option value="1">Etap 1: Naiwny</option>
+                        <option value="2">Etap 2: Permutacja</option>
+                        <option value="3">Etap 3: Permutacja + XOR</option>
+                    </select>
+                    <input type="number" name="key" value="123" placeholder="Klucz">
+                    <button type="submit" name="mode" value="scramble"
+                        style="background:#d32f2f; color:white; border:none; cursor:pointer;">SCRAMBLING</button>
+                    <button type="submit" name="mode" value="unscramble"
+                        style="background:#388e3c; color:white; border:none; cursor:pointer;">UNSCRAMBLING</button>
+                </form>
+            </div>
+            <div class="panel right-panel">
+                <?php if ($res_img): ?>
+                    <a href="data:image/png;base64,<?= $res_img ?>" download="wynik.png" class="btn-download">POBIERZ</a>
+                    <img class="result" src="data:image/png;base64,<?= $res_img ?>">
+                <?php else: ?>
+                    <p style="color: #888;">Wybierz plik i wykonaj akcję</p>
+                <?php endif; ?>
+            </div>
         </div>
+
     </div>
 </body>
 
